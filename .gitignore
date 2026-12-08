@@ -1,0 +1,29 @@
+# Виртуальные окружения и кэш Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Переменные окружения и секреты
+.env
+.env.*
+!.env.example
+
+# Приватные ключи и сертификаты
+*.pem
+*.key
+*.crt
+
+# Фронтенд и скачанные медиафайлы
+node_modules/
+dist/
+backend/downloads/*
+!backend/downloads/.gitkeep
+stream_service/tracks/*
+!stream_service/tracks/.gitkeep
+
+# IDE и системный мусор Windows
+.idea/
+.vscode/
+Thumbs.db
