@@ -1,0 +1,61 @@
+// Timeline с двумя ручками (start/end) и playhead.
+function createTimeline({ trackEl, regionEl, handleStart, handleEnd, labelStart, labelEnd, duration, onChange }) {
+    let start = 0, end = duration || 0;
+    const total = duration || 0;
+
+    function fmt(sec) {
+        sec = Math.max(0, Math.floor(sec || 0));
+        const m = Math.floor(sec / 60), s = sec % 60;
+        return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function render() {
+        if (!total) return;
+        const lp = (start / total) * 100;
+        const rp = (end / total) * 100;
+        regionEl.style.left = lp + "%";
+        regionEl.style.width = (rp - lp) + "%";
+        handleStart.style.left = lp + "%";
+        handleEnd.style.left = rp + "%";
+        labelStart.textContent = fmt(start);
+        labelEnd.textContent = fmt(end);
+    }
+
+    function fromX(clientX, rect) {
+        const frac = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+        return frac * total;
+    }
+
+    function drag(handle, which) {
+        const rect = trackEl.getBoundingClientRect();
+        function move(e) {
+            const cx = e.touches ? e.touches[0].clientX : e.clientX;
+            let v = fromX(cx, rect);
+            if (which === "start") start = Math.min(v, end - 0.1);
+            else end = Math.max(v, start + 0.1);
+            render();
+        }
+        function up() {
+            document.removeEventListener("mousemove", move);
+            document.removeEventListener("mouseup", up);
+            document.removeEventListener("touchmove", move);
+            document.removeEventListener("touchend", up);
+            onChange(start, end);
+        }
+        document.addEventListener("mousemove", move);
+        document.addEventListener("mouseup", up);
+        document.addEventListener("touchmove", move, { passive: true });
+        document.addEventListener("touchend", up);
+    }
+
+    handleStart.addEventListener("mousedown", () => drag(handleStart, "start"));
+    handleEnd.addEventListener("mousedown", () => drag(handleEnd, "end"));
+    handleStart.addEventListener("touchstart", () => drag(handleStart, "start"));
+    handleEnd.addEventListener("touchstart", () => drag(handleEnd, "end"));
+
+    return {
+        setRange(s, e) { start = s; end = e; render(); },
+        getRange() { return { start, end }; },
+        setDuration(d) { /* можно пересчитать при загрузке метаданных */ },
+    };
+}

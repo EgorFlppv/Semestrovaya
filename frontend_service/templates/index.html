@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Скачивание треков</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="app">
+    <header class="app-header">
+        <h1>Скачивание трека</h1>
+        <div class="user-badge" id="user-badge">не авторизован</div>
+    </header>
+
+    <!-- 1) Поле для ввода ссылки -->
+    <section class="download-form">
+        <label for="url-input" class="field-label">Ссылка на трек (hitmos.fm)</label>
+        <div class="input-row">
+            <input id="url-input" type="url" placeholder="https://hitmos.fm/song/12345" autocomplete="off">
+            <button id="submit-btn" class="btn btn-primary">Отправить</button>
+        </div>
+        <div id="form-message" class="form-message"></div>
+    </section>
+
+    <!-- 2) Плашка прогресса / списка -->
+    <section class="panel" id="download-panel">
+        <div class="panel-header" id="panel-header">
+            <span class="panel-title" id="panel-title">Нет активных загрузок</span>
+            <button class="panel-toggle" id="panel-toggle" disabled aria-expanded="false">
+                <span class="chevron">▶</span>
+            </button>
+        </div>
+        <div class="panel-body" id="panel-body" hidden>
+            <!-- Активные задачи -->
+            <div class="active-tasks" id="active-tasks"></div>
+            <!-- Скачанные файлы -->
+            <div class="tracks-list" id="tracks-list"></div>
+        </div>
+    </section>
+
+    <!-- 3) Панель подтверждения изменений -->
+    <section class="confirm-bar" id="confirm-bar" hidden>
+        <span id="confirm-count">0 несохранённых изменений</span>
+        <div class="confirm-actions">
+            <button class="btn btn-ghost" id="undo-btn" disabled>Отменить</button>
+            <button class="btn btn-ghost" id="redo-btn" disabled>Вернуть</button>
+            <button class="btn btn-danger" id="discard-btn">Сбросить всё</button>
+            <button class="btn btn-primary" id="confirm-btn">Подтвердить изменения</button>
+        </div>
+    </section>
+</div>
+
+<!-- Шаблон карточки трека (рендерится из JS) -->
+<template id="track-card-template">
+    <article class="track-card" data-id="">
+        <div class="track-row">
+            <span class="track-name"></span>
+            <span class="track-status"></span>
+            <button class="btn btn-expand" disabled>
+                <span class="chevron">▶</span> Теги и отрезок
+            </button>
+        </div>
+        <div class="track-details" hidden>
+            <div class="tags-grid">
+                <label>Название<input class="tag-title" type="text"></label>
+                <label>Артист<input class="tag-artist" type="text"></label>
+                <label>Альбом<input class="tag-album" type="text"></label>
+                <label>Год<input class="tag-year" type="number"></label>
+                <label>Жанр<input class="tag-genre" type="text"></label>
+            </div>
+
+            <div class="audio-block">
+                <audio class="track-audio" preload="metadata"></audio>
+                <div class="timeline" role="slider" aria-label="Отрезок трека">
+                    <div class="timeline-track">
+                        <div class="timeline-region"></div>
+                        <div class="handle handle-start"></div>
+                        <div class="handle handle-end"></div>
+                    </div>
+                    <div class="timeline-time"><span class="t-start">0:00</span> / <span class="t-end">0:00</span></div>
+                </div>
+                <div class="playhead" hidden></div>
+            </div>
+        </div>
+    </article>
+</template>
+
+<script src="/static/js/api.js"></script>
+<script src="/static/js/history.js"></script>
+<script src="/static/js/audio.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
