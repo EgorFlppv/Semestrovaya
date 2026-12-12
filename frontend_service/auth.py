@@ -1,4 +1,5 @@
 import os
+import logging
 from typing import Optional, Dict, Any
 
 import jwt
@@ -6,6 +7,7 @@ from jwt import PyJWKClient
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
+logger = logging.getLogger(__name__)
 security = HTTPBearer(auto_error=False)
 
 AUTH_ENABLED = os.getenv("AUTH_ENABLED", "false").lower() == "true"
@@ -15,18 +17,12 @@ KC_JWKS_URL = os.getenv("KC_JWKS_URL", "")
 
 
 class KeycloakValidator:
-    """Валидация JWT из Keycloak через JWKS.
-
-    В dev-режиме (AUTH_ENABLED=false) пропускает запросы без токена,
-    чтобы можно было работать без поднятого Keycloak.
-    """
-
     def __init__(self):
         self._jwks: Optional[PyJWKClient] = None
         if AUTH_ENABLED:
             if not KC_JWKS_URL:
                 raise RuntimeError("AUTH_ENABLED=true, но KC_JWKS_URL не задан")
-            self._jwks = PyJWKClient(KC_JWKS_URL)
+            self._jwks = PyJWKClient(KC_JWKS_URL, cache_keys=True)
 
     def __call__(
         self,
@@ -54,10 +50,13 @@ class KeycloakValidator:
                 options={"verify_exp": True},
             )
         except jwt.ExpiredSignatureError:
+            logger.warning("Истёкший токен от %s", credentials)
             raise HTTPException(status_code=401, detail="Токен просрочен")
         except jwt.InvalidTokenError as e:
+            logger.warning("Нвалидный токен: %s", e)
             raise HTTPException(status_code=401, detail=f"Невалидный токен: {e}")
 
+        logger.info("Авторизован пользователь: %s", payload.get("preferred_username", payload.get("sub")))
         return payload
 
 

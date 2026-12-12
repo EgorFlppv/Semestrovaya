@@ -13,7 +13,6 @@
         <div class="user-badge" id="user-badge">не авторизован</div>
     </header>
 
-    <!-- 1) Поле для ввода ссылки -->
     <section class="download-form">
         <label for="url-input" class="field-label">Ссылка на трек (hitmos.fm)</label>
         <div class="input-row">
@@ -23,7 +22,6 @@
         <div id="form-message" class="form-message"></div>
     </section>
 
-    <!-- 2) Плашка прогресса / списка -->
     <section class="panel" id="download-panel">
         <div class="panel-header" id="panel-header">
             <span class="panel-title" id="panel-title">Нет активных загрузок</span>
@@ -32,16 +30,13 @@
             </button>
         </div>
         <div class="panel-body" id="panel-body" hidden>
-            <!-- Активные задачи -->
             <div class="active-tasks" id="active-tasks"></div>
-            <!-- Скачанные файлы -->
             <div class="tracks-list" id="tracks-list"></div>
         </div>
     </section>
 
-    <!-- 3) Панель подтверждения изменений -->
     <section class="confirm-bar" id="confirm-bar" hidden>
-        <span id="confirm-count">0 несохранённых изменений</span>
+        <span id="confirm-count">Нет изменений — подтверждение возьмёт треки целиком</span>
         <div class="confirm-actions">
             <button class="btn btn-ghost" id="undo-btn" disabled>Отменить</button>
             <button class="btn btn-ghost" id="redo-btn" disabled>Вернуть</button>
@@ -51,7 +46,6 @@
     </section>
 </div>
 
-<!-- Шаблон карточки трека (рендерится из JS) -->
 <template id="track-card-template">
     <article class="track-card" data-id="">
         <div class="track-row">
@@ -72,6 +66,7 @@
 
             <div class="audio-block">
                 <audio class="track-audio" preload="metadata"></audio>
+
                 <div class="timeline" role="slider" aria-label="Отрезок трека">
                     <div class="timeline-track">
                         <div class="timeline-region"></div>
@@ -80,7 +75,15 @@
                     </div>
                     <div class="timeline-time"><span class="t-start">0:00</span> / <span class="t-end">0:00</span></div>
                 </div>
-                <div class="playhead" hidden></div>
+
+                <div class="preview-block">
+                    <button class="btn btn-play" type="button" aria-label="Прослушать отрезок">▶</button>
+                    <div class="preview-bar" role="slider" aria-label="Позиция в отрезке">
+                        <div class="preview-fill"></div>
+                        <div class="preview-head"></div>
+                    </div>
+                    <span class="preview-time">0:00 / 0:00</span>
+                </div>
             </div>
         </div>
     </article>

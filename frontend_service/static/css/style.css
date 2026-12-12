@@ -34,7 +34,6 @@ body {
     background: var(--panel); padding: 4px 12px; border-radius: 999px;
 }
 
-/* --- Форма --- */
 .download-form {
     background: var(--panel); border-radius: var(--radius);
     padding: 18px; margin-bottom: 18px;
@@ -62,7 +61,6 @@ body {
 .btn-danger { background: transparent; color: var(--err); border: 1px solid var(--err); }
 .btn-danger:hover:not(:disabled) { background: rgba(242,63,67,.12); }
 
-/* --- Плашка --- */
 .panel { background: var(--panel); border-radius: var(--radius); overflow: hidden; }
 .panel-header {
     display: flex; justify-content: space-between; align-items: center;
@@ -95,7 +93,6 @@ body {
 .tracks-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
 .tracks-empty { color: var(--muted); font-size: 13px; padding: 8px 0; }
 
-/* --- Карточка трека --- */
 .track-card {
     background: var(--panel-2); border: 1px solid var(--border);
     border-radius: 8px; overflow: hidden;
@@ -106,6 +103,7 @@ body {
 .track-name { flex: 1; font-size: 14px; font-weight: 500; }
 .track-status { font-size: 12px; color: var(--muted); }
 .track-status.dirty { color: var(--warn); }
+.track-status.confirmed { color: var(--ok); }
 .btn-expand {
     background: transparent; border: 1px solid var(--border); color: var(--muted);
     border-radius: 6px; padding: 6px 10px; font-size: 12px; cursor: pointer;
@@ -126,9 +124,8 @@ body {
 }
 .tags-grid input:focus { outline: none; border-color: var(--accent); }
 
-/* --- Timeline --- */
 .audio-block { margin-top: 6px; }
-.track-audio { width: 100%; margin-bottom: 10px; }
+.track-audio { display: none; }
 .timeline { padding: 6px 0; }
 .timeline-track {
     position: relative; height: 28px; background: var(--bg);
@@ -146,15 +143,39 @@ body {
 }
 .handle:active { cursor: grabbing; }
 .timeline-time { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
-.playhead {
-    position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ok);
-}
 
-/* --- Confirm bar --- */
+/* --- Превью-плеер нарезанного отрезка --- */
+.preview-block {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);
+}
+.btn-play {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0; flex-shrink: 0;
+}
+.btn-play:hover { background: var(--accent-hover); }
+.preview-bar {
+    position: relative; flex: 1; height: 8px; border-radius: 4px;
+    background: var(--bg); border: 1px solid var(--border); cursor: pointer;
+}
+.preview-fill {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
+    background: var(--ok); border-radius: 4px;
+}
+.preview-head {
+    position: absolute; top: 50%; left: 0%; transform: translate(-50%, -50%);
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #fff; border: 2px solid var(--ok);
+}
+.preview-time { font-size: 12px; color: var(--muted); min-width: 90px; text-align: right; }
+
 .confirm-bar {
     position: sticky; bottom: 0; margin-top: 18px;
-    background: var(--panel); border: 1px solid var(--warn);
+    background: var(--panel); border: 1px solid var(--border);
     border-radius: var(--radius); padding: 12px 18px;
     display: flex; justify-content: space-between; align-items: center; gap: 12px;
 }
+.confirm-bar.dirty { border-color: var(--warn); }
 .confirm-actions { display: flex; gap: 8px; }
